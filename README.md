@@ -412,7 +412,7 @@ The companion [cfal/garcon-skills](https://github.com/cfal/garcon-skills) packag
 - `garcon-schedule` creates future or recurring prompts for the current chat; `garcon-amp` equips a parent with fresh Oracle, Finder, Librarian, and Reporter specialists.
 - `garcon-ticket` manages durable workspace tickets from a chat.
 
-Garcon also installs six editable preambles: a Captain control room for CLI-based chat discovery and coordination, plus the in-chat protocols for chat identity, inter-chat messages, delegated agents, scheduled prompts, and tickets. They are excluded from automatic defaults but can be selected per chat. Fresh workspaces receive all six; existing workspaces receive only missing entries on startup, without overwriting edits or restoring deleted entries. The companion skills provide deeper workflows and Garcon-Amp orchestration.
+Garcon installs six editable preambles for Captain, chat identity, inter-chat messages, delegated agents, scheduled prompts and tickets. With Agent commands and Scripts enabled at startup, it also installs the Script overlap preamble and [Garcon Manager and Garcon Amp](docs/garcon-script-preambles.md#use-the-bundled-preambles). Select Manager to coordinate a persistent team or Amp to consult fresh specialists. Both work without CLI launchers. Bundled preambles are opt-in per chat. Startup preserves edits and skips deleted entries.
 
 ```bash
 git clone https://github.com/cfal/garcon-skills.git
