@@ -405,14 +405,11 @@ garcon-cli --runtime controller resume-async 1785337200123456 \
 
 See the [CLI and server guide](docs/cli.md) for the full command and connection reference. `garcon-cli` ships in the server bundle and builds with `cargo build --release -p garcon-cli`.
 
-The companion [cfal/garcon-skills](https://github.com/cfal/garcon-skills) package exposes the same control plane to Claude, Codex, Pi, and other skill-aware agents:
+For actions requested in assistant messages, use [Garcon Script](docs/garcon-script.md). Enable agent commands and Scripts, review [script permissions](docs/script-permissions.md), then select the optional **Garcon: Script** preamble for the chat. It is disabled by default and grants no permissions.
 
-- `garcon-captain` searches, reads, organizes, monitors, and coordinates chats; `garcon-agent` starts or resumes a selected agent through the CLI.
-- `garcon-task` starts, resumes, stops, or removes delegated child chats and returns their final output; `garcon-message` exchanges in-band messages with up to 16 existing chats.
-- `garcon-schedule` creates future or recurring prompts for the current chat; `garcon-amp` equips a parent with fresh Oracle, Finder, Librarian, and Reporter specialists.
-- `garcon-ticket` manages durable workspace tickets from a chat.
+The companion [cfal/garcon-skills](https://github.com/cfal/garcon-skills) package supports Claude, Codex, Pi, and other skill-aware agents. `garcon-captain` coordinates chats and `garcon-agent` starts or resumes a selected agent through the CLI. Garcon also provides a Captain preamble for CLI-based coordination.
 
-Garcon also installs six editable preambles: a Captain control room for CLI-based chat discovery and coordination, plus the in-chat protocols for chat identity, inter-chat messages, delegated agents, scheduled prompts, and tickets. They are excluded from automatic defaults but can be selected per chat. Fresh workspaces receive all six; existing workspaces receive only missing entries on startup, without overwriting edits or restoring deleted entries. The companion skills provide deeper workflows and Garcon-Amp orchestration.
+Update installed skills and custom preambles that still emit old inline action tags. Those tags are now ordinary text. Manager and Amp can still use the exact `<garcon-get-chat-id />` prefix for identity discovery. CLI access remains separate.
 
 ```bash
 git clone https://github.com/cfal/garcon-skills.git
